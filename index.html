@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="東京出張のしおり">
+<title>東京出張のしおり</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Yu Gothic",sans-serif;
+  background:linear-gradient(180deg,#dff4ff 0%,#ffffff 45%,#fff6e5 100%);
+  color:#1f2937;
+}
+.app{max-width:430px;margin:0 auto;padding-bottom:28px}
+.hero{
+  background:linear-gradient(135deg,#2fb7ff,#0b4ea2 74%);
+  color:#fff;
+  padding:34px 22px 30px;
+  border-radius:0 0 34px 34px;
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+  position:relative;
+  overflow:hidden;
+}
+.hero:before{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.18)}
+.hero small{font-weight:800;opacity:.95}
+h1{font-size:34px;line-height:1.1;margin:14px 0 8px;letter-spacing:.03em}
+.tag{display:inline-block;margin-top:12px;padding:8px 14px;background:#fff;color:#0b4ea2;border-radius:999px;font-weight:900;font-size:13px}
+.content{padding:15px}
+.card{
+  background:rgba(255,255,255,.96);
+  border-radius:26px;
+  padding:17px;
+  margin:14px 0;
+  box-shadow:0 8px 22px rgba(15,23,42,.10);
+  border:1px solid rgba(255,255,255,.8);
+}
+.card h2{font-size:21px;margin:0 0 14px;color:#12355B}
+.blueCard{background:#eef8ff}
+.greenCard{background:#ecfff5}
+.orangeCard{background:#fff4dd}
+.darkCard{background:#1f2937;color:white}
+.darkCard h2{color:white}
+.event{display:grid;grid-template-columns:50px 1fr;gap:12px;margin-bottom:12px}
+.icon{width:46px;height:46px;border-radius:16px;background:#dff4ff;display:grid;place-items:center;font-size:23px}
+.eventBox{background:#fff;border-radius:18px;padding:12px;border:1px solid #e5e7eb}
+.time{font-size:14px;font-weight:900;color:#0b6bcb}
+.eventTitle{font-size:16px;font-weight:900;margin-top:3px}
+.detail,.routeSub{font-size:13px;color:#64748b;line-height:1.45;margin-top:4px}
+.mini{display:grid;grid-template-columns:42px 1fr;gap:10px;background:rgba(255,255,255,.9);border-radius:18px;padding:12px;margin:9px 0;border:1px solid #e5e7eb}
+.miniIcon{font-size:22px;display:grid;place-items:center}
+.routeCard{background:#fff;border-radius:18px;padding:12px;margin:10px 0;border:1px solid #e5e7eb}
+.routeTitle{font-weight:900;font-size:15px}
+.btns{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:11px 6px;font-weight:900;font-size:13px}
+.btn.blue{background:#0b6bcb;color:white}
+.btn.gray{background:#eef2ff;color:#1e3a8a}
+.btn.green{background:#06c755;color:white}
+.checkGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.checkItem{background:#f8fafc;border-radius:14px;padding:11px;font-weight:900;font-size:14px}
+.hotelName{font-size:18px;font-weight:900;margin-bottom:6px}
+.footer{text-align:center;font-size:12px;color:#64748b;padding:10px 0;line-height:1.6}
+
+.routeInput{
+  width:100%;
+  height:46px;
+  border:1px solid #d1d5db;
+  border-radius:14px;
+  padding:0 12px;
+  font-size:16px;
+  margin:6px 0 10px;
+}
+.inputLabel{
+  font-size:13px;
+  font-weight:900;
+  color:#12355B;
+  margin-top:8px;
+}
+.presetGrid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:8px;
+}
+.presetGrid button{
+  border:0;
+  border-radius:14px;
+  background:#eef8ff;
+  color:#12355B;
+  padding:10px 6px;
+  font-weight:900;
+  font-size:12px;
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <small>2026.6.19（金）〜 6.21（日）</small>
+    <h1>東京出張のしおり</h1>
+    <div>Travel Guide ｜ 東京1泊2日・2泊3日</div>
+    <div class="tag">iPhone表示・ルート検索対応</div>
+  </section>
+
+  <main class="content">
+    <section class="card orangeCard">
+      <h2>🚌 公共交通ルート案内</h2>
+      <div class="routeCard">
+        <div class="routeTitle">出発地・目的地を入力</div>
+        <div class="inputLabel">出発地</div>
+        <input id="fromInput" class="routeInput" value="羽田空港" placeholder="例：羽田空港、現在地、ホテル名">
+        <div class="inputLabel">目的地</div>
+        <input id="toInput" class="routeInput" value="リッチモンドホテル東京芝" placeholder="例：幕張メッセ、東京プリンスホテル">
+        <div class="btns">
+          <a id="googleBtn" class="btn blue" href="#" target="_blank">Google</a>
+          <a id="yahooBtn" class="btn gray" href="#" target="_blank">Yahoo</a>
+          <a id="appleBtn" class="btn green" href="#" target="_blank">iPhoneマップ</a>
+        </div>
+        <div class="detail">入力後、使いたい案内ボタンを押してください。</div>
+      </div>
+
+      <div class="routeCard">
+        <div class="routeTitle">よく使う目的地</div>
+        <div class="presetGrid">
+          <button type="button" onclick="setRoute('羽田空港','リッチモンドホテル東京芝')">羽田→ホテル</button>
+          <button type="button" onclick="setRoute('羽田空港','幕張メッセ')">羽田→幕張</button>
+          <button type="button" onclick="setRoute('幕張メッセ','リッチモンドホテル東京芝')">幕張→ホテル</button>
+          <button type="button" onclick="setRoute('リッチモンドホテル東京芝','東京プリンスホテル')">ホテル→会場</button>
+          <button type="button" onclick="setRoute('リッチモンドホテル東京芝','羽田空港')">ホテル→羽田</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card blueCard">
+      <h2>📍 共通スケジュール</h2>
+      
+        <div class="event">
+          <div class="icon">✈️</div>
+          <div class="eventBox">
+            <div class="time">07:40</div>
+            <div class="eventTitle">宮崎空港 出発</div>
+            <div class="detail">JAL688便／普通席</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="icon">🛬</div>
+          <div class="eventBox">
+            <div class="time">09:20</div>
+            <div class="eventTitle">羽田空港 到着</div>
+            <div class="detail">到着後、移動開始</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="icon">🏢</div>
+          <div class="eventBox">
+            <div class="time">11:00〜17:00</div>
+            <div class="eventTitle">幕張メッセ</div>
+            <div class="detail">CSPI2026 国際建設・測量展</div>
+          </div>
+        </div>
+
+        <div class="event">
+          <div class="icon">🏨</div>
+          <div class="eventBox">
+            <div class="time">20:00</div>
+            <div class="eventTitle">ホテルチェックイン</div>
+            <div class="detail">リッチモンドホテル東京芝</div>
+          </div>
+        </div>
+    </section>
+
+    <section class="card blueCard">
+      <h2>🟦 1班｜東京1泊2日</h2>
+      
+        <div class="mini">
+          <span class="miniIcon">🏨</span>
+          <div>
+            <div class="time">11:00</div>
+            <div class="eventTitle">ホテルチェックアウト</div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span class="miniIcon">🎤</span>
+          <div>
+            <div class="time">13:00〜</div>
+            <div class="eventTitle">第14回 社内木鶏全国大会</div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span class="miniIcon">✈️</span>
+          <div>
+            <div class="time">19:15</div>
+            <div class="eventTitle">羽田空港 出発</div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span class="miniIcon">🛬</span>
+          <div>
+            <div class="time">21:00</div>
+            <div class="eventTitle">宮崎空港 到着</div>
+          </div>
+        </div>
+    </section>
+
+    <section class="card greenCard">
+      <h2>🟩 2班｜東京2泊3日</h2>
+      
+        <div class="mini">
+          <span class="miniIcon">🍴</span>
+          <div>
+            <div class="time">18:00〜19:30</div>
+            <div class="eventTitle">パーティー交流会</div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span class="miniIcon">🏨</span>
+          <div>
+            <div class="time">20:00</div>
+            <div class="eventTitle">追加宿泊</div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span class="miniIcon">🏨</span>
+          <div>
+            <div class="time">11:00</div>
+            <div class="eventTitle">ホテルチェックアウト</div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span class="miniIcon">☀️</span>
+          <div>
+            <div class="time">終日</div>
+            <div class="eventTitle">自由行動</div>
+          </div>
+        </div>
+
+        <div class="mini">
+          <span class="miniIcon">✈️</span>
+          <div>
+            <div class="time">19:15</div>
+            <div class="eventTitle">羽田空港 出発</div>
+          </div>
+        </div>
+    </section>
+
+    <section class="card orangeCard">
+      <h2>🏨 宿泊先</h2>
+      <div class="hotelName">リッチモンドホテル東京芝</div>
+      <div class="detail">📍 東京都港区芝公園2-3-4</div>
+      <div class="detail">☎ 03-5777-7722</div>
+    </section>
+
+    <section class="card">
+      <h2>🎒 持ち物チェック</h2>
+      <div class="checkGrid"><div class="checkItem">□ 入場申請書</div>
+<div class="checkItem">□ 充電器</div>
+<div class="checkItem">□ 名刺</div>
+<div class="checkItem">□ 資料</div>
+<div class="checkItem">□ 着替え</div>
+<div class="checkItem">□ 常備薬</div>
+<div class="checkItem">□ 財布</div>
+<div class="checkItem">□ スマホ</div></div>
+    </section>
+
+    <section class="card darkCard">
+      <h2>📝 ご案内</h2>
+      <p>・本行程は変更となる場合があります。</p>
+      <p>・時間には余裕を持って移動してください。</p>
+      <p>・集合時間の10分前行動をお願いします。</p>
+    </section>
+
+    <div class="footer">Safariで開いて「共有」→「ホーム画面に追加」でアプリ風に使えます。</div>
+  </main>
+</div>
+
+<script>
+function updateRouteLinks(){
+  const from = encodeURIComponent(document.getElementById('fromInput').value || '羽田空港');
+  const to = encodeURIComponent(document.getElementById('toInput').value || 'リッチモンドホテル東京芝');
+  document.getElementById('googleBtn').href =
+    'https://www.google.com/maps/dir/?api=1&origin=' + from + '&destination=' + to + '&travelmode=transit';
+  document.getElementById('yahooBtn').href =
+    'https://transit.yahoo.co.jp/search/result?from=' + from + '&to=' + to;
+  document.getElementById('appleBtn').href =
+    'http://maps.apple.com/?saddr=' + from + '&daddr=' + to + '&dirflg=r';
+}
+function setRoute(from, to){
+  document.getElementById('fromInput').value = from;
+  document.getElementById('toInput').value = to;
+  updateRouteLinks();
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('fromInput').addEventListener('input', updateRouteLinks);
+  document.getElementById('toInput').addEventListener('input', updateRouteLinks);
+  updateRouteLinks();
+});
+</script>
+
+</body>
+</html>
